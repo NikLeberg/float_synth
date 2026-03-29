@@ -16,7 +16,7 @@ use work.float16_type_pkg.all;
 
 entity top_fconf16_tb is
   generic (
-    N_STAGES : natural;
+    N_STAGES : positive;
     VARIANT  : string
   );
 end entity;

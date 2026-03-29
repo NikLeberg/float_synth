@@ -14,7 +14,7 @@ use ieee.numeric_std.all;
 
 entity fconv16 is
   generic (
-    N_STAGES : natural := 1  -- number of pipeline stages
+    N_STAGES : positive := 1  -- number of pipeline stages
   );
   port (
     clk : in  std_logic;
@@ -27,12 +27,12 @@ architecture rtl of fconv16 is
   use work.float16_pkg.all;
   use work.float16_type_pkg.all;
 
-  signal ffy : float16_arr(N_STAGES downto 0) := (others => (others => '0'));
+  signal res : float16 := (others => '0');
+  signal ffy : float16_arr(N_STAGES - 1 downto 0) := (others => (others => '0'));
 begin
 
-  ffy(0) <= to_float(signed(a));
-
-  ffy(N_STAGES downto 1) <= ffy(N_STAGES - 1 downto 0) when rising_edge(clk);
-  y <= to_slv(ffy(N_STAGES));
+  res <= to_float(signed(a));
+  ffy <= ffy(ffy'left - 1 downto 0) & res when rising_edge(clk);
+  y   <= to_slv(ffy(ffy'left));
 
 end architecture;

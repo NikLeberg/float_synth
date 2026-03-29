@@ -16,7 +16,7 @@ use work.float16_type_pkg.all;
 
 entity fconv16_tb is
   generic (
-    N_STAGES : natural := 1
+    N_STAGES : positive := 1
   );
 end entity;
 
