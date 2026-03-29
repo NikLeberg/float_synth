@@ -1,2 +1,2 @@
 fconv16 N_STAGES=3
-fadd16 N_STAGES=8
+fadd16 N_STAGES=7

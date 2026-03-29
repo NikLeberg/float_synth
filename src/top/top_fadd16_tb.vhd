@@ -124,11 +124,11 @@ end architecture;
 entity top_fadd16_base_tb is end entity;
 architecture sim of top_fadd16_base_tb is
 begin
-  dut : entity work.top_fadd16_tb generic map (8+1, "base");
+  dut : entity work.top_fadd16_tb generic map (7+1, "base");
 end architecture;
 
 entity top_fadd16_opt_tb is end entity;
 architecture sim of top_fadd16_opt_tb is
 begin
-  dut : entity work.top_fadd16_tb generic map (8+1, "opt");
+  dut : entity work.top_fadd16_tb generic map (7+1, "opt");
 end architecture;
