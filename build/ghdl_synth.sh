@@ -15,8 +15,9 @@ function postprocess_entity () {
     [[ "$old_entity" == "$new_entity" ]] && return
 
     sed -i -E \
-        -e "s/^([[:space:]]*entity[[:space:]]+)$old_entity([[:space:]]+is)/\1${new_entity}\2/i" \
-        -e "s/^([[:space:]]*architecture[[:space:]]+[a-zA-Z0-9_]+[[:space:]]+of[[:space:]]+)$old_entity([[:space:]]+is)/\1${new_entity}\2/i" \
+        -e "s/^(\s*entity\s+)$old_entity(\s+is)/\1${new_entity}\2/i" \
+        -e "s/^(\s*end\s+entity\s+)$old_entity(\s*;)/\1${new_entity}\2/i" \
+        -e "s/^(\s*architecture\s+[a-zA-Z0-9_]+\s+of\s+)$old_entity(\s+is)/\1${new_entity}\2/i" \
         "$infile"
 }
 
@@ -27,7 +28,7 @@ function synth () {
     new_entity="${entity}_base"
     outfile="$SYNTH_OUT/${new_entity}.vhd"
 
-    cmd=(ghdl --synth --std=08 --no-formal $generic_args "$entity")
+    cmd=(ghdl --synth --std=08 --no-formal --out=vhdl-ieee $generic_args "$entity")
 
     echo "${cmd[*]} > $outfile"
     "${cmd[@]}" > "$outfile"

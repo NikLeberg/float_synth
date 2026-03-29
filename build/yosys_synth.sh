@@ -15,7 +15,7 @@ function postprocess_module () {
     [[ "$old_module" == "$new_module" ]] && return
 
     sed -i -E \
-        -e "s/^([[:space:]]*module[[:space:]]+)$old_module([[:space:]*(;])/\1${new_module}\2/i" \
+        -e "s/^(\s*module\s+)$old_module([\s*(;])/\1${new_module}\2/i" \
         "$infile"
 }
 
