@@ -1,4 +1,4 @@
-base/fconv16_base.vhd
-base/fadd16_base.vhd
+base/fconv16_base.v
+base/fadd16_base.v
 opt/fconv16_opt.v
 opt/fadd16_opt.v

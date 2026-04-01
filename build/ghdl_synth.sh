@@ -7,17 +7,15 @@ SYNTH_OUT="../src/gen/base"
 
 mkdir -p "$SYNTH_OUT"
 
-function postprocess_entity () {
+function postprocess_module () {
     infile="$1"
-    old_entity="$2"
-    new_entity="$3"
+    old_module="$2"
+    new_module="$3"
 
-    [[ "$old_entity" == "$new_entity" ]] && return
+    [[ "$old_module" == "$new_module" ]] && return
 
     sed -i -E \
-        -e "s/^(\s*entity\s+)$old_entity(\s+is)/\1${new_entity}\2/i" \
-        -e "s/^(\s*end\s+entity\s+)$old_entity(\s*;)/\1${new_entity}\2/i" \
-        -e "s/^(\s*architecture\s+[a-zA-Z0-9_]+\s+of\s+)$old_entity(\s+is)/\1${new_entity}\2/i" \
+        -e "s/^(\s*module\s+)$old_module/\1${new_module}/i" \
         "$infile"
 }
 
@@ -26,14 +24,14 @@ function synth () {
     generic_args="$2"
 
     new_entity="${entity}_base"
-    outfile="$SYNTH_OUT/${new_entity}.vhd"
+    outfile="$SYNTH_OUT/${new_entity}.v"
 
-    cmd=(ghdl --synth --std=08 --no-formal --out=vhdl-ieee $generic_args "$entity")
+    cmd=(ghdl --synth --std=08 --no-formal --out=verilog $generic_args "$entity")
 
     echo "${cmd[*]} > $outfile"
     "${cmd[@]}" > "$outfile"
 
-    postprocess_entity "$outfile" "$entity" "$new_entity"
+    postprocess_module "$outfile" "$entity" "$new_entity"
 }
 
 while IFS= read -r line || [[ -n "$line" ]]; do

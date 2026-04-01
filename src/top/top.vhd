@@ -29,7 +29,23 @@ end entity;
 
 architecture rtl of top is
 
-  -- declare verilog modules
+  -- declare base verilog modules
+  component fconv16_base is
+    port (
+      clk : in  std_logic;
+      a   : in  std_logic_vector(15 downto 0); -- signed 16-bit integer
+      y   : out std_logic_vector(15 downto 0)  -- float 16-bit (1.5.10)
+    );
+  end component;
+  component fadd16_base is
+    port (
+      clk  : in  std_logic;
+      a, b : in  std_logic_vector(15 downto 0); -- float 16-bit (1.5.10)
+      y    : out std_logic_vector(15 downto 0)  -- float 16-bit (1.5.10)
+    );
+  end component;
+
+  -- declare optimized verilog modules
   component fconv16_opt is
     port (
       clk : in  std_logic;
@@ -78,7 +94,7 @@ begin
 
   gen_fconv : if OP = "fconv" generate
     gen_variant : if VARIANT = "base" generate
-      fconv_inst : entity work.fconv16_base
+      fconv_inst : fconv16_base
         port map (clk => clk, a => aff, y => y);
 
     elsif VARIANT = "opt" generate
@@ -94,7 +110,7 @@ begin
 
   gen_fadd : if OP = "fadd" generate
     gen_variant : if VARIANT = "base" generate
-      fadd_inst : entity work.fadd16_base
+      fadd_inst : fadd16_base
         port map (clk => clk, a => aff, b => bff, y => y);
 
     elsif VARIANT = "opt" generate
