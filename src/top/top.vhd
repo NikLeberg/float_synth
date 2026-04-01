@@ -15,10 +15,8 @@ use ieee.numeric_std.all;
 
 entity top is
   generic (
-    OP : string := "fconv";    -- operation to implement
-                               -- select: fconv, fadd, fmul
-    VARIANT : string := "base" -- implementation variant
-                               -- select: base, opt, altera
+    OP      : string; -- operation to implement, select: fconv, fadd, fmul
+    VARIANT : string  -- implementation variant, select: base, opt, altera
   );
   port (
     clk     : in  std_logic;
