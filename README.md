@@ -40,14 +40,18 @@ Below table shows the resource usage and achieved timing of the various mathemat
  - Variant _Opt_ is the Yosys+ABC optimized and retimed entity targeting the best possible delay.
  - Variant _Altera_ is using the Altera supplied _megafunctions_ i.e. IP blocks from the `fp_functions` package.
 
-| Entity | Function | Base |||| Opt |||| Altera ||||
-|:---:|---|---|---|---|---|---|---|---|---|---|---|---|---|
-||| LUT4 | FF | Fmax | Latency | LUT4 | FF | Fmax | Latency | LUT4 | FF | Fmax | Latency |
-| fconv16 | `y = float16(a)` | 108 |  48 | 114 | 3 |  97 |  63 | 236 | 3 | 136 |  96 | 217 | 5 |
-| fadd16  | `y = a + b`  | ~~147~~ | 128 |  83 | 8 | 457 | 349 | 197 | 8 | 263 | 264 | 219 | 9 |
+| Entity  | Function         | Base |     |      |         | Opt  |     |      |         | Altera |   |      |         |
+|:-------:|------------------|------|-----|------|---------|------|-----|------|---------|------|-----|------|---------|
+|         |                  | LUT4 | FF  | Fmax | Latency | LUT4 | FF  | Fmax | Latency | LUT4 | FF  | Fmax | Latency |
+| fconv16 | `y = float16(a)` |  125 |  48 | 113  | 3       |   96 |  61 |  235 |       3 |  136 |  96 |  217 |       5 |
+| fadd16  | `y = a + b`      |  434 | 112 |  43  | 7       |  407 | 283 |  176 |       7 |  263 | 264 |  219 |       9 |
+| fmul16  | `y = a * b`      |  340 |  48 |  42  | 3       |  658 | 198 |  107 |       3 |   98 |  70 |  221 |       4 |
+| facc16  | `y = a * b + c`  |    ? |   ? |   ?  | ?       |    ? |   ? |    ? |       ? |    ? |   ? |    ? |       ? |
+| iconv16 | `y = int16(a)`   |    ? |   ? |   ?  | ?       |    ? |   ? |    ? |       ? |    ? |   ? |    ? |       ? |
 
 Todo:
- - The _base_ variant of _fadd16_ uses suspiciously few LUT4. The testbench is also failing to simulate. Broken?
+ - Implement: _facc16_ and _iconv16_.
+ - Retimed _fmul_ is not using DSP multipliers. Quartus (rightfully) is unable to infer DSP block from netlist based on LUT4 + FFs.
 
 Note:
  - The Altera _megafunction_ `fp_functions` does only support a minimum float size of 16-bit i.e. (1.5.10) in a half precision representation.
