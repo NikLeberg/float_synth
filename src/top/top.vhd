@@ -42,6 +42,13 @@ architecture rtl of top is
       y    : out std_logic_vector(15 downto 0)  -- float 16-bit (1.5.10)
     );
   end component;
+  component fmul16_base is
+    port (
+      clk  : in  std_logic;
+      a, b : in  std_logic_vector(15 downto 0); -- float 16-bit (1.5.10)
+      y    : out std_logic_vector(15 downto 0)  -- float 16-bit (1.5.10)
+    );
+  end component;
 
   -- declare optimized verilog modules
   component fconv16_opt is
@@ -52,6 +59,13 @@ architecture rtl of top is
     );
   end component;
   component fadd16_opt is
+    port (
+      clk  : in  std_logic;
+      a, b : in  std_logic_vector(15 downto 0); -- float 16-bit (1.5.10)
+      y    : out std_logic_vector(15 downto 0)  -- float 16-bit (1.5.10)
+    );
+  end component;
+  component fmul16_opt is
     port (
       clk  : in  std_logic;
       a, b : in  std_logic_vector(15 downto 0); -- float 16-bit (1.5.10)
@@ -69,6 +83,14 @@ architecture rtl of top is
     );
   end component;
   component fadd16_alt is
+    port (
+      clk    : in  std_logic;
+      areset : in  std_logic;
+      a, b   : in  std_logic_vector(15 downto 0);
+      q      : out std_logic_vector(15 downto 0)
+    );
+  end component;
+  component fmul16_alt is
     port (
       clk    : in  std_logic;
       areset : in  std_logic;
@@ -117,6 +139,22 @@ begin
 
     elsif VARIANT = "altera" generate
       fadd_inst : fadd16_alt
+        port map (clk => clk, areset => '0', a => aff, b => bff, q => y);
+
+    end generate;
+  end generate;
+
+  gen_fmul : if OP = "fmul" generate
+    gen_variant : if VARIANT = "base" generate
+      fmul_inst : fmul16_base
+        port map (clk => clk, a => aff, b => bff, y => y);
+
+    elsif VARIANT = "opt" generate
+      fmul_inst : fmul16_opt
+        port map (clk => clk, a => aff, b => bff, y => y);
+
+    elsif VARIANT = "altera" generate
+      fmul_inst : fmul16_alt
         port map (clk => clk, areset => '0', a => aff, b => bff, q => y);
 
     end generate;

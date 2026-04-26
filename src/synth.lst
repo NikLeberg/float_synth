@@ -1,2 +1,3 @@
 fconv16 N_STAGES=3
 fadd16 N_STAGES=7
+fmul16 N_STAGES=3
