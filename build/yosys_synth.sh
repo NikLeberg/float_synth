@@ -14,9 +14,10 @@ function postprocess_module () {
 
     [[ "$old_module" == "$new_module" ]] && return
 
-    sed -i -E \
-        -e "s/^(\s*module\s+)$old_module([\s*(;])/\1${new_module}\2/i" \
-        "$infile"
+    sed -i -E "s/^(\s*module\s+)$old_module([\s*(;])/\1${new_module}\2/i" "$infile"
+
+    # Workaround for NVC bug #1519.
+    sed -i -E "s/y =[^;]*/y/i" "$infile"
 }
 
 while IFS= read -r line || [[ -n "$line" ]]; do

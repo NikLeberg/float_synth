@@ -8,7 +8,7 @@ module fadd16_opt(clk, a, b, y);
   input [15:0] b;
   wire [15:0] b;
   output [15:0] y;
-  reg [15:0] y = 16'h0000;
+  reg [15:0] y;
   reg _0000_ = 1'h1;
   reg _0001_ = 1'h0;
   reg _0002_ = 1'h0;

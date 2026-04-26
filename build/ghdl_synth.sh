@@ -14,9 +14,7 @@ function postprocess_module () {
 
     [[ "$old_module" == "$new_module" ]] && return
 
-    sed -i -E \
-        -e "s/^(\s*module\s+)$old_module/\1${new_module}/i" \
-        "$infile"
+    sed -i -E "s/^(\s*module\s+)$old_module/\1${new_module}/i" "$infile"
 }
 
 function synth () {

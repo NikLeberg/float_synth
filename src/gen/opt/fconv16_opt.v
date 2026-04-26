@@ -6,7 +6,7 @@ module fconv16_opt(clk, a, y);
   input [15:0] a;
   wire [15:0] a;
   output [15:0] y;
-  reg [15:0] y = 16'h0000;
+  reg [15:0] y;
   reg _000_ = 1'h0;
   reg _001_ = 1'h0;
   reg _002_ = 1'h0;
