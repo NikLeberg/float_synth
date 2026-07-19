@@ -1,0 +1,8 @@
+(* blackbox *)
+module __mul_keep__(A, B, Y);
+  parameter A_SIGNED = 0, B_SIGNED = 0;
+  parameter A_WIDTH = 1, B_WIDTH = 1, Y_WIDTH = 1;
+  input [A_WIDTH-1:0] A;
+  input [B_WIDTH-1:0] B;
+  output [Y_WIDTH-1:0] Y;
+endmodule

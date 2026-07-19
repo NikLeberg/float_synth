@@ -3,6 +3,7 @@ build/*
 !build/*.sh
 !build/*.tcl
 !build/*.abc
+!build/*.v
 
 # ingore quartus generated files but keep project config
 !build/quartus/

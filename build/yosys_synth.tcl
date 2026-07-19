@@ -15,9 +15,21 @@ foreach arg [split $::env(GENERIC_ARGS) " "] {
     }
 }
 
-# Import VHDL and run generic synthesis.
+# Import VHDL.
 eval ghdl --std=08 --no-formal {*}$generic_args $top
-synth
+
+# Replace $mul cell with black box to prevent 'synth' from disolving it into
+# discrete logic cells. This lets us preserve the generic multiplier block to
+# allow later mapping to DSP blocks. Skip this step for ASIC targets.
+read_verilog -lib mul_keep.v
+techmap -map mul2keep.v
+
+# Run generic synthesis.
+synth -flatten -noabc
+
+# Add $mul cells back.
+techmap -map keep2mul.v
+delete =__mul_keep__
 
 # Legalize FFs for ABC. Only some FF can be represented in ABC. Namely ones with
 # init state 0 and driven by the same "clock domain" built from clk+arst+srst.
