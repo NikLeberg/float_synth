@@ -43,15 +43,14 @@ Below table shows the resource usage and achieved timing of the various mathemat
 | Entity  | Function         | Base |     |      |         | Opt  |     |      |         | Altera |   |      |         |
 |:-------:|------------------|------|-----|------|---------|------|-----|------|---------|------|-----|------|---------|
 |         |                  | LUT4 | FF  | Fmax | Latency | LUT4 | FF  | Fmax | Latency | LUT4 | FF  | Fmax | Latency |
-| fconv16 | `y = float16(a)` |  125 |  48 | 113  | 3       |   96 |  61 |  235 |       3 |  136 |  96 |  217 |       5 |
-| fadd16  | `y = a + b`      |  434 | 112 |  43  | 7       |  407 | 283 |  176 |       7 |  263 | 264 |  219 |       9 |
-| fmul16  | `y = a * b`      |  340 |  48 |  42  | 3       |  658 | 198 |  107 |       3 |   98 |  70 |  221 |       4 |
-| facc16  | `y = a * b + c`  |    ? |   ? |   ?  | ?       |    ? |   ? |    ? |       ? |    ? |   ? |    ? |       ? |
-| iconv16 | `y = int16(a)`   |    ? |   ? |   ?  | ?       |    ? |   ? |    ? |       ? |    ? |   ? |    ? |       ? |
+| fconv16 | `y = float16(a)` |  125 |  48 | 113  |       3 |   90 |  65 |  229 |       3 |  136 |  96 |  217 |       5 |
+| fadd16  | `y = a + b`      |  434 | 112 |  43  |       7 |  411 | 325 |  174 |       7 |  263 | 264 |  219 |       9 |
+| fmul16  | `y = a * b`      |  340 | 112 |  41  |       5 |  314 | 214 |  110 |       5 |   98 |  70 |  221 |       4 |
+| fmac16  | `y = a * b + c`  |    ? |   ? |   ?  |       ? |    ? |   ? |    ? |       ? |    ? |   ? |    ? |      13 |
+| iconv16 | `y = int16(a)`   |    ? |   ? |   ?  |       ? |    ? |   ? |    ? |       ? |    ? |   ? |    ? |       ? |
 
 Todo:
- - Implement: _facc16_ and _iconv16_.
- - Retimed _fmul_ is not using DSP multipliers. Quartus (rightfully) is unable to infer DSP block from netlist based on LUT4 + FFs.
+ - Implement: _fmac16_ and _iconv16_.
 
 Note:
  - The Altera _megafunction_ `fp_functions` does only support a minimum float size of 16-bit i.e. (1.5.10) in a half precision representation.
