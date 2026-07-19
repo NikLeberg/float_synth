@@ -1,5 +1,6 @@
 strash
 scorr
+ssweep -v
 if -K 4
 
 ps
