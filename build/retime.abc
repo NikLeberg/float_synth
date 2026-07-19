@@ -2,9 +2,25 @@ strash
 scorr
 if -K 4
 
-# All pipeline FF we shall retime are at the end of
-# the design, so skip forward retime and simply retime backwards.
-retime -M 5 -bv
+ps
+
+# Push all FFs to the end. Assuming designs with DSP black boxes somewhere in
+# the middle of the design have also FFs at the inputs, this then moves those
+# FFs to the connection to the DSP blocks where abc normally wouldn't put them.
+# Essentially from:
+#   PI -> FF -> logic -> DSP -> logic -> FF -> PO
+# to:
+#   PI -> logic -> FF -> DSP -> logic -> FF -> PO
+retime -M 1 -v
+
+# Run the min-delay retiming pass.
+retime -M 4 -v
+
+ps
+
+# The below seems to fix duplicated net names after above retime pass.
+strash
+scorr
 
 if -K 4
 
