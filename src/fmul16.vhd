@@ -14,7 +14,8 @@ use ieee.numeric_std.all;
 
 entity fmul16 is
   generic (
-    N_STAGES : positive := 1  -- number of pipeline stages
+    N_PRE_STAGES  : positive := 1; -- number of pipeline stages before the multiply
+    N_POST_STAGES : positive := 1  -- number of pipeline stages after the multiply
   );
   port (
     clk  : in  std_logic;
@@ -27,12 +28,26 @@ architecture rtl of fmul16 is
   use work.float16_pkg.all;
   use work.float16_type_pkg.all;
 
+  signal ffa : float16_arr(N_PRE_STAGES - 1 downto 0) := (others => (others => '0'));
+  signal ffb : float16_arr(N_PRE_STAGES - 1 downto 0) := (others => (others => '0'));
+
   signal res : float16 := (others => '0');
-  signal ffy : float16_arr(N_STAGES - 1 downto 0) := (others => (others => '0'));
+
+  signal ffy : float16_arr(N_POST_STAGES - 1 downto 0) := (others => (others => '0'));
 begin
 
-  res <= to_float(a) * to_float(b);
-  ffy <= ffy(ffy'left - 1 downto 0) & res when rising_edge(clk);
+  process (clk) is
+  begin
+    if rising_edge(clk) then
+      -- input stages
+      ffa <= ffa(ffa'left - 1 downto 0) & to_float(a);
+      ffb <= ffb(ffb'left - 1 downto 0) & to_float(b);
+      -- output stages
+      ffy <= ffy(ffy'left - 1 downto 0) & res;
+    end if;
+  end process;
+
+  res <= ffa(ffa'left) * ffb(ffb'left);
   y   <= to_slv(ffy(ffy'left));
 
 end architecture;

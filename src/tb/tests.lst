@@ -4,6 +4,6 @@ fconv16_12_tb
 fadd16_1_tb
 fadd16_4_tb
 fadd16_12_tb
-fmul16_1_tb
+fmul16_2_tb
 fmul16_4_tb
 fmul16_12_tb

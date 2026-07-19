@@ -16,7 +16,8 @@ use work.float16_type_pkg.all;
 
 entity fmul16_tb is
   generic (
-    N_STAGES : positive := 1
+    N_PRE_STAGES  : positive := 1;
+    N_POST_STAGES : positive := 1
   );
 end entity;
 
@@ -71,7 +72,8 @@ begin
 
   dut : entity work.fmul16
     generic map (
-      N_STAGES => N_STAGES
+      N_PRE_STAGES  => N_PRE_STAGES,
+      N_POST_STAGES => N_POST_STAGES
     )
     port map (
       clk => clk,
@@ -99,7 +101,7 @@ begin
     wait until rising_edge(clk);
 
     -- initial sync
-    for i in 0 to N_STAGES loop
+    for i in 0 to N_PRE_STAGES + N_POST_STAGES loop
       wait until rising_edge(clk);
     end loop;
 
@@ -117,20 +119,20 @@ begin
   end process;
 end architecture;
 
-entity fmul16_1_tb is end entity;
-architecture sim of fmul16_1_tb is
+entity fmul16_2_tb is end entity;
+architecture sim of fmul16_2_tb is
 begin
-  dut : entity work.fmul16_tb generic map (1);
+  dut : entity work.fmul16_tb generic map (1, 1);
 end architecture;
 
 entity fmul16_4_tb is end entity;
 architecture sim of fmul16_4_tb is
 begin
-  dut : entity work.fmul16_tb generic map (4);
+  dut : entity work.fmul16_tb generic map (2, 2);
 end architecture;
 
 entity fmul16_12_tb is end entity;
 architecture sim of fmul16_12_tb is
 begin
-  dut : entity work.fmul16_tb generic map (12);
+  dut : entity work.fmul16_tb generic map (3, 9);
 end architecture;
