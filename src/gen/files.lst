@@ -4,3 +4,11 @@ base/fmul16_base.v
 opt/fconv16_opt.v
 opt/fadd16_opt.v
 opt/fmul16_opt.v
+flopoco/float16_to_flofp16.vhd
+flopoco/flofp16_to_float16.vhd
+flopoco/fconv16_flo_internal.vhd
+flopoco/fconv16_flo.vhd
+flopoco/fadd16_flo_internal.vhd
+flopoco/fadd16_flo.vhd
+flopoco/fmul16_flo_internal.vhd
+flopoco/fmul16_flo.vhd

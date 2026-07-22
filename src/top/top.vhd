@@ -16,7 +16,7 @@ use ieee.numeric_std.all;
 entity top is
   generic (
     OP      : string; -- operation to implement, select: fconv, fadd, fmul
-    VARIANT : string  -- implementation variant, select: base, opt, altera
+    VARIANT : string  -- implementation variant, select: base, opt, altera, flopoco
   );
   port (
     clk     : in  std_logic;
@@ -125,6 +125,10 @@ begin
       fconv_inst : fconv16_alt
         port map (clk => clk, areset => '0', a => aff, q => y);
 
+    elsif VARIANT = "flopoco" generate
+      fconv_inst : entity work.fconv16_flo
+        port map (clk => clk, a => aff, y => y);
+
     end generate;
   end generate;
 
@@ -141,6 +145,10 @@ begin
       fadd_inst : fadd16_alt
         port map (clk => clk, areset => '0', a => aff, b => bff, q => y);
 
+    elsif VARIANT = "flopoco" generate
+      fadd_inst : entity work.fadd16_flo
+        port map (clk => clk, a => aff, b => bff, y => y);
+
     end generate;
   end generate;
 
@@ -156,6 +164,10 @@ begin
     elsif VARIANT = "altera" generate
       fmul_inst : fmul16_alt
         port map (clk => clk, areset => '0', a => aff, b => bff, q => y);
+
+    elsif VARIANT = "flopoco" generate
+      fmul_inst : entity work.fmul16_flo
+        port map (clk => clk, a => aff, b => bff, y => y);
 
     end generate;
   end generate;

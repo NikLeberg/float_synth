@@ -39,18 +39,21 @@ Below table shows the resource usage and achieved timing of the various mathemat
  - Variant _Base_ is the practicly unusable and plain VHDL implementation of just using `float_pkg` + FFs.
  - Variant _Opt_ is the Yosys+ABC optimized and retimed entity targeting the best possible delay.
  - Variant _Altera_ is using the Altera supplied _megafunctions_ i.e. IP blocks from the `fp_functions` package.
+ - Variant _FloPoCo_ is using the [Infinite Virtual Library FloPoCo](https://flopoco.org/).
 
-| Entity  | Function         | Base |     |      |         | Opt  |     |      |         | Altera |   |      |         |
-|:-------:|------------------|------|-----|------|---------|------|-----|------|---------|------|-----|------|---------|
-|         |                  | LUT4 | FF  | Fmax | Latency | LUT4 | FF  | Fmax | Latency | LUT4 | FF  | Fmax | Latency |
-| fconv16 | `y = float16(a)` |  125 |  48 | 113  |       3 |   90 |  65 |  229 |       3 |  136 |  96 |  217 |       5 |
-| fadd16  | `y = a + b`      |  434 | 112 |  43  |       7 |  411 | 325 |  174 |       7 |  263 | 264 |  219 |       9 |
-| fmul16  | `y = a * b`      |  340 | 112 |  41  |       5 |  314 | 214 |  110 |       5 |   98 |  70 |  221 |       4 |
-| fmac16  | `y = a * b + c`  |    ? |   ? |   ?  |       ? |    ? |   ? |    ? |       ? |    ? |   ? |    ? |      13 |
-| iconv16 | `y = int16(a)`   |    ? |   ? |   ?  |       ? |    ? |   ? |    ? |       ? |    ? |   ? |    ? |       ? |
+| Entity  | Function         | Base |     |      |         | Opt  |     |      |         | Altera |   |      |         | FloPoCo |  |      |         |
+|:-------:|------------------|------|-----|------|---------|------|-----|------|---------|------|-----|------|---------|------|-----|------|---------|
+|         |                  | LUT4 | FF  | Fmax | Latency | LUT4 | FF  | Fmax | Latency | LUT4 | FF  | Fmax | Latency | LUT4 | FF  | Fmax | Latency |
+| fconv16 | `y = float16(a)` |  125 |  48 |  113 |       3 |   90 |  65 |  229 |       3 |  136 |  96 |  217 |       5 |  107 |  75 |  205 |       4 |
+| fadd16  | `y = a + b`      |  434 | 112 |   43 |       7 |  411 | 325 |  174 |       7 |  263 | 264 |  219 |       9 |  304 | 220 |  158 |       7 |
+| fmul16  | `y = a * b`      |  340 | 112 |   41 |       5 |  314 | 214 |  110 |       5 |   98 |  70 |  221 |       4 |  106 |  21 |  112 |       1 |
+| fmac16  | `y = a * b + c`  |    ? |   ? |    ? |       ? |    ? |   ? |    ? |       ? |    ? |   ? |    ? |      13 |    ? |   ? |    ? |       ? |
+| fsqrt16 | `y = sqrt(a)`    |    ? |   ? |    ? |       ? |    ? |   ? |    ? |       ? |    ? |   ? |    ? |       ? |    ? |   ? |    ? |       ? |
+| iconv16 | `y = int16(a)`   |    ? |   ? |    ? |       ? |    ? |   ? |    ? |       ? |    ? |   ? |    ? |       ? |    ? |   ? |    ? |       ? |
 
 Todo:
- - Implement: _fmac16_ and _iconv16_.
+ - Implement: _fmac16_, _fsqrt16_, _iconv16_.
+ - Multiply-accumulate `mac` from ieee package can't be synthesized (yet) by GHDL. Using less optimal manual `*` followed by `+` results in X-values in post-synth testbench.
 
 Note:
  - The Altera _megafunction_ `fp_functions` does only support a minimum float size of 16-bit i.e. (1.5.10) in a half precision representation.
@@ -63,6 +66,22 @@ Note:
  - The _max_clock_ is what Quartus reports for the Altera Cyclone-IV E FPGA _slow 1V2 85C_ model.
  - To prevent Quartus from infering ram based shift registers the parameter `AUTO_SHIFT_REGISTER_RECOGNITION` has been set to `OFF`. Otherwise the ram could negatively impact the achievable timing.
 
+## Caveats
+As everything in engineering, there are some drawbacks or general caveats.
+
+ 1. Retiming for delay is (usually) increasing FF usage.
+   - This is rather obvious given the example of a LUT4 that has a FF at its output. If said FF needs to be backward retimed, not one but four FFs are required. One for each LUT input.
+   - In FPGA hardware this is a non-issue. Each LUT comes with a FF backed in. We either use it or don't.
+ 2. To implement anything floating point, at its core there must be some variable shift in the form of a barrel shifter.
+   - The way the `float_pkg` is written this is generating a large MUX chain.
+   - Given we can retime it this is no problem for the delay target.
+   - But is uses precious LUTs. A hand-made barrel shifter could reduce LUT usage.
+ 3. ABC (and to an extend Yosys) is a bit brittle and picky in what commands one uses.
+   - The used ABC script (see [`retime.abc`](build/retime.abc)) was carefully crafted to target LUT4 of the target Altera Cyclone-IV device I used for this.
+   - Targeting any other LUT size may render the retiming script totally useless.
+ 4. ABC9, i.e. using the newer and superior _&_ prefixed commands, is not capable of retiming with a delay target.
+   - For ABC9 currently only area goals can be retimed.
+   - Because of this I didn't even try to use all the goodies of the _&*_ commands. There may be some bigger improvements laying therein.
 
 ## License
 [MIT](LICENSE) © [NikLeberg](https://github.com/NikLeberg).

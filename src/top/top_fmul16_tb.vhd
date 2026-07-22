@@ -132,3 +132,9 @@ architecture sim of top_fmul16_opt_tb is
 begin
   dut : entity work.top_fmul16_tb generic map (2+3+1, "opt");
 end architecture;
+
+entity top_fmul16_flo_tb is end entity;
+architecture sim of top_fmul16_flo_tb is
+begin
+  dut : entity work.top_fmul16_tb generic map (1+1, "flopoco");
+end architecture;

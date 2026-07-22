@@ -30,3 +30,32 @@ The general configuration is:
  - Rounding = relaxed
  - Goal = Frequency
  - Target = 200 MHz
+
+Generated cores are subject to the _Quartus Prime and Altera IP License Agreement_ and may only be used for Altera FPGA. You find the relevant license details in your Quartus installation directory.
+
+## flopoco
+Files in folder `flopoco` are generated with the infinite virtual library [FloPoCo](https://flopoco.org/).
+
+Internally the FloPoCo generated cores can't consume or produce IEEE floats and use their own optimized float representation. For a fair comparison the conversion from/to IEEE floats has been done through additional converter cores that were manually wired to the actual mathematical operator cores.
+
+The general configuration is:
+ - Exponent `wE` = 5 bits
+ - Mantissa `wF` = 10 bits
+ - FPGA target = DummyFPGA
+ - Frequency target = 400 MHz
+
+The high frequency was choosen to somewhat have a pipelining going on even though we have no concrete model of the target FPGA (a Cyclone IV E in this case).
+
+Following command lines document how each core was generated:
+```sh
+./flopoco outputFile=f16_to_flofp.vhd frequency=400 name=f16_to_flofp InputIEEE wEIn=5 wFIn=10 wEOut=5 wFOut=10
+./flopoco outputFile=flofp_to_f16.vhd frequency=400 name=flofp_to_f16 OutputIEEE wEIn=5 wFIn=10 wEOut=5 wFOut=10
+
+./flopoco outputFile=fconv16_flo_internal.vhd frequency=400 name=fconv16_flo_internal Fix2FP signedIn=1 msbIn=15 lsbIn=0 we=5 wf=10
+
+./flopoco outputFile=fadd16_flo_internal.vhd frequency=400 name=fadd16_flo_internal FPAdd we=5 wf=10
+
+./flopoco outputFile=fmul16_flo_internal.vhd frequency=400 name=fmul16_flo_internal FPMult we=5 wf=10
+```
+
+Generated cores are subject to the [GNU LGPL v3 license](https://flopoco.org/FloPoCo-revised-AGPL-license-v1.1.pdf).

@@ -155,3 +155,9 @@ architecture sim of top_fconv16_opt_tb is
 begin
   dut : entity work.top_fconf16_tb generic map (3+1, "opt");
 end architecture;
+
+entity top_fconv16_flo_tb is end entity;
+architecture sim of top_fconv16_flo_tb is
+begin
+  dut : entity work.top_fconf16_tb generic map (4+1, "flopoco");
+end architecture;
