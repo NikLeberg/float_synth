@@ -15,10 +15,12 @@ function test () {
         echo "Skipped testbench ${1#\#}."
         return
     fi
-    cmd="nvc --std=08 --ieee-warnings=off -e $1 -r"
+    cmd="nvc --std=08 --ieee-warnings=off -e $1 -r --wave=wave/$1.fst --format=fst --dump-array"
     echo $cmd
     $cmd
 }
+
+mkdir -p wave
 
 for t in "${SIM_TESTS[@]}"; do
     test $t
