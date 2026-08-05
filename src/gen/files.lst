@@ -12,3 +12,5 @@ flopoco/fadd16_flo_internal.vhd
 flopoco/fadd16_flo.vhd
 flopoco/fmul16_flo_internal.vhd
 flopoco/fmul16_flo.vhd
+flopoco/fsqrt16_flo_internal.vhd
+flopoco/fsqrt16_flo.vhd

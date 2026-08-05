@@ -56,6 +56,8 @@ Following command lines document how each core was generated:
 ./flopoco outputFile=fadd16_flo_internal.vhd frequency=400 name=fadd16_flo_internal FPAdd we=5 wf=10
 
 ./flopoco outputFile=fmul16_flo_internal.vhd frequency=400 name=fmul16_flo_internal FPMult we=5 wf=10
+
+./flopoco outputFile=fsqrt16_flo_internal.vhd frequency=400 name=fsqrt16_flo_internal FPSqrt method=0 we=5 wf=10
 ```
 
 Generated cores are subject to the [GNU LGPL v3 license](https://flopoco.org/FloPoCo-revised-AGPL-license-v1.1.pdf).
