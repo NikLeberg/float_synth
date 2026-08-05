@@ -10,7 +10,7 @@ Doing anything with floating point is hard. And that is regarding both software 
 Which one to choose is dependent on many factors. Here I'm exploring a hardware implementation targeting FPGAs.
 
 ## FPUs
-Building your own FPU in HDL, altough possible, is a complex undertaking. Stefan Nolting's [NEORV32](https://github.com/stnolting/neorv32/blob/main/rtl/core/neorv32_cpu_alu_fpu.vhd) is an excellent example of a complex but good implementation. Another way to implement could be to use the vendor supplied IP blocks. But I have my reservations about those. For one, the vendor does in my opinion have no incentive to provide _good_ free IP blocks. Secondly, switching to another vendor just becomes unnecessary work. What I actually want is something well-designed, well-documented, open and reusable. This is where `IEEE.float_pkg` comes in.
+Building your own FPU in HDL, although possible, is a complex undertaking. Stefan Nolting's [NEORV32](https://github.com/stnolting/neorv32/blob/main/rtl/core/neorv32_cpu_alu_fpu.vhd) is an excellent example of a complex but good implementation. Another way to implement could be to use the vendor supplied IP blocks. But I have my reservations about those. For one, the vendor does in my opinion have no incentive to provide _good_ free IP blocks. Secondly, switching to another vendor just becomes unnecessary work. What I actually want is something well-designed, well-documented, open and reusable. This is where `IEEE.float_pkg` comes in.
 
 ## IEEE.float_pkg
 The IEEE library contains, since VHDL-2008, the excellent `float_pkg` (as well as `fixed_pkg`) from David Bishop. It describes on a high and generic level how a floating point number works and provides procedures for every mathematical operation. The package also can, with [some tweaks](https://github.com/FPHDL/fphdl) (Really Altera? It has been 18 years!), actually be synthesized!
@@ -32,7 +32,7 @@ The hoops are:
  4. Retime the flip-flops with ABC.
  5. Export the verilog netlist with Yosys.
 
-The scripts that achieve this processing are found in the `build` folder. They take the designs from [`src`](src) and generate the various versions into [`src/gen`](src/gen). Putting best git practices aside, altough generated, the processed designs are commited to git and the curious reader may view them. Of note are the `.svg` graphs of the retimed netlists.
+The scripts that achieve this processing are found in the `build` folder. They take the designs from [`src`](src) and generate the various versions into [`src/gen`](src/gen). Putting best git practices aside, although generated, the processed designs are commited to git and the curious reader may view them. Of note are the `.svg` graphs of the retimed netlists.
 
 ## Results
 Below table shows the resource usage and achieved timing of the various mathematical operations in three variations:

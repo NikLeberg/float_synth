@@ -31,7 +31,7 @@ The general configuration is:
  - Goal = Frequency
  - Target = 200 MHz
 
-Generated cores are subject to the _Quartus Prime and Altera IP License Agreement_ and may only be used for Altera FPGA. You find the relevant license details in your Quartus installation directory.
+Generated cores are subject to the _Quartus Prime and Altera IP License Agreement_ and may only be used for Altera FPGAs. You find the relevant license details in your Quartus installation directory.
 
 ## flopoco
 Files in folder `flopoco` are generated with the infinite virtual library [FloPoCo](https://flopoco.org/).
