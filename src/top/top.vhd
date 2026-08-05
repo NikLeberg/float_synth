@@ -15,7 +15,7 @@ use ieee.numeric_std.all;
 
 entity top is
   generic (
-    OP      : string; -- operation to implement, select: fconv, fadd, fmul
+    OP      : string; -- operation to implement, select: fconv, fadd, fmul, fsqrt
     VARIANT : string  -- implementation variant, select: base, opt, altera, flopoco
   );
   port (
@@ -49,6 +49,13 @@ architecture rtl of top is
       y    : out std_logic_vector(15 downto 0)  -- float 16-bit (1.5.10)
     );
   end component;
+  -- component fsqrt16_base is
+  --   port (
+  --     clk : in  std_logic;
+  --     a   : in  std_logic_vector(15 downto 0); -- float 16-bit (1.5.10)
+  --     y   : out std_logic_vector(15 downto 0)  -- float 16-bit (1.5.10)
+  --   );
+  -- end component;
 
   -- declare optimized verilog modules
   component fconv16_opt is
@@ -72,6 +79,13 @@ architecture rtl of top is
       y    : out std_logic_vector(15 downto 0)  -- float 16-bit (1.5.10)
     );
   end component;
+  -- component fsqrt16_opt is
+  --   port (
+  --     clk : in  std_logic;
+  --     a   : in  std_logic_vector(15 downto 0); -- float 16-bit (1.5.10)
+  --     y   : out std_logic_vector(15 downto 0)  -- float 16-bit (1.5.10)
+  --   );
+  -- end component;
 
   -- declare altera megawizard entities
   component fconv16_alt is
@@ -95,6 +109,14 @@ architecture rtl of top is
       clk    : in  std_logic;
       areset : in  std_logic;
       a, b   : in  std_logic_vector(15 downto 0);
+      q      : out std_logic_vector(15 downto 0)
+    );
+  end component;
+  component fsqrt16_alt is
+    port (
+      clk    : in  std_logic;
+      areset : in  std_logic;
+      a      : in  std_logic_vector(15 downto 0);
       q      : out std_logic_vector(15 downto 0)
     );
   end component;
@@ -168,6 +190,28 @@ begin
     elsif VARIANT = "flopoco" generate
       fmul_inst : entity work.fmul16_flo
         port map (clk => clk, a => aff, b => bff, y => y);
+
+    end generate;
+  end generate;
+
+  gen_sqrt : if OP = "fsqrt" generate
+    gen_variant : if VARIANT = "base" generate
+      assert false report "not implemented" severity failure;
+      -- fsqrt_inst : fsqrt16_base
+      --   port map (clk => clk, a => aff, b => bff, y => y);
+
+    elsif VARIANT = "opt" generate
+      assert false report "not implemented" severity failure;
+      -- fsqrt_inst : fsqrt16_opt
+      --   port map (clk => clk, a => aff, b => bff, y => y);
+
+    elsif VARIANT = "altera" generate
+      fsqrt_inst : fsqrt16_alt
+        port map (clk => clk, areset => '0', a => aff, q => y);
+
+    elsif VARIANT = "flopoco" generate
+      fsqrt_inst : entity work.fsqrt16_flo
+        port map (clk => clk, a => aff, y => y);
 
     end generate;
   end generate;

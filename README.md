@@ -48,7 +48,7 @@ Below table shows the resource usage and achieved timing of the various mathemat
 | fadd16  | `y = a + b`      |  434 | 112 |   43 |       7 |  411 | 325 |  174 |       7 |  263 | 264 |  219 |       9 |  304 | 220 |  158 |       7 |
 | fmul16  | `y = a * b`      |  340 | 112 |   41 |       5 |  314 | 214 |  110 |       5 |   98 |  70 |  221 |       4 |  106 |  21 |  112 |       1 |
 | fmac16  | `y = a * b + c`  |    ? |   ? |    ? |       ? |    ? |   ? |    ? |       ? |    ? |   ? |    ? |      13 |    ? |   ? |    ? |       ? |
-| fsqrt16 | `y = sqrt(a)`    |    ? |   ? |    ? |       ? |    ? |   ? |    ? |       ? |    ? |   ? |    ? |       ? |    ? |   ? |    ? |       ? |
+| fsqrt16 | `y = sqrt(a)`    |    ? |   ? |    ? |       ? |    ? |   ? |    ? |       ? |  104 |  42 |  224 |       3 |  210 | 190 |  197 |       8 |
 | iconv16 | `y = int16(a)`   |    ? |   ? |    ? |       ? |    ? |   ? |    ? |       ? |    ? |   ? |    ? |       ? |    ? |   ? |    ? |       ? |
 
 Todo:
@@ -60,7 +60,7 @@ Note:
  - David Bishop's `float_pkg` would be capable of generating down to 7-bit floats in format (1.3.3). How usefull such a minimal representation would be is left as an excersise to the reader.
  - Therefore to have a fair comparison the `float_pkg` was configured to also use the 16-bit (1.5.10) half precision representation.
  - Furthermore it was configured to have rounding to zero (saving some logic) and no NaN/Inf checking.
- - I tried to configure `fp_functions` as similar as possible. See [`src/gen/README.md`](src/gen/README.md) for details.
+ - I tried to configure the Altera `fp_functions` IP blocks as well as the FloPoCo generated cores as similar as possible. See [`src/gen/README.md`](src/gen/README.md) for details.
  - For the _Base_ variant I was too lazy to setup the Quartus workaround to make it work with the generic `float_pkg`. So that one is _synthesized_ with GHDL from VHDL-2008 to the VHDL-93 Quartus understands well.
  - Fmax is in unit [MHz].
  - The _max_clock_ is what Quartus reports for the Altera Cyclone-IV E FPGA _slow 1V2 85C_ model.
