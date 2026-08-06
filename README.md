@@ -47,13 +47,11 @@ Below table shows the resource usage and achieved timing of the various mathemat
 | fconv16 | `y = float16(a)` |  125 |  48 |  113 |       3 |   90 |  65 |  229 |       3 |  136 |  96 |  217 |       5 |  107 |  75 |  205 |       4 |
 | fadd16  | `y = a + b`      |  434 | 112 |   43 |       7 |  411 | 325 |  174 |       7 |  263 | 264 |  219 |       9 |  304 | 220 |  158 |       7 |
 | fmul16  | `y = a * b`      |  340 | 112 |   41 |       5 |  314 | 214 |  110 |       5 |   98 |  70 |  221 |       4 |  106 |  21 |  112 |       1 |
-| fmac16  | `y = a * b + c`  |    ? |   ? |    ? |       ? |    ? |   ? |    ? |       ? |    ? |   ? |    ? |      13 |    ? |   ? |    ? |       ? |
 | fsqrt16 | `y = sqrt(a)`    |    ? |   ? |    ? |       ? |    ? |   ? |    ? |       ? |  104 |  42 |  224 |       3 |  210 | 190 |  197 |       8 |
 | iconv16 | `y = int16(a)`   |    ? |   ? |    ? |       ? |    ? |   ? |    ? |       ? |    ? |   ? |    ? |       ? |    ? |   ? |    ? |       ? |
 
 Todo:
- - Implement: _fmac16_, _fsqrt16_, _iconv16_.
- - Multiply-accumulate `mac` from ieee package can't be synthesized (yet) by GHDL. Using less optimal manual `*` followed by `+` results in X-values in post-synth testbench.
+ - Implement: _fsqrt16_, _iconv16_.
 
 Note:
  - The Altera _megafunction_ `fp_functions` does only support a minimum float size of 16-bit i.e. (1.5.10) in a half precision representation.

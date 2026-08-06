@@ -19,9 +19,9 @@ entity top is
     VARIANT : string  -- implementation variant, select: base, opt, altera, flopoco
   );
   port (
-    clk     : in  std_logic;
-    a, b, c : in  std_logic_vector(15 downto 0); -- float 16-bit (1.5.10)
-    y       : out std_logic_vector(15 downto 0)  -- float 16-bit (1.5.10)
+    clk  : in  std_logic;
+    a, b : in  std_logic_vector(15 downto 0); -- float 16-bit (1.5.10)
+    y    : out std_logic_vector(15 downto 0)  -- float 16-bit (1.5.10)
   );
 end entity;
 
@@ -121,7 +121,7 @@ architecture rtl of top is
     );
   end component;
 
-  signal aff, bff, cff : std_logic_vector(15 downto 0) := (others => '0');
+  signal aff, bff : std_logic_vector(15 downto 0) := (others => '0');
 
 begin
 
@@ -130,7 +130,6 @@ begin
     if rising_edge(clk) then
       aff <= a;
       bff <= b;
-      cff <= c;
     end if;
   end process;
 
