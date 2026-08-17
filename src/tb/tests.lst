@@ -10,3 +10,6 @@ fmul16_12_tb
 fsqrt16_1_tb
 fsqrt16_4_tb
 fsqrt16_12_tb
+iconv16_1_tb
+iconv16_4_tb
+iconv16_12_tb

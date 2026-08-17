@@ -2,3 +2,4 @@ fconv16_tb.vhd
 fadd16_tb.vhd
 fmul16_tb.vhd
 fsqrt16_tb.vhd
+iconv16_tb.vhd

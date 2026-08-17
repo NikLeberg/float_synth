@@ -48,10 +48,10 @@ Below table shows the resource usage and achieved timing of the various mathemat
 | fadd16  | `y = a + b`      |  434 | 112 |   43 |       7 |  411 | 325 |  174 |       7 |  263 | 264 |  219 |       9 |  304 | 220 |  158 |       7 |
 | fmul16  | `y = a * b`      |  340 | 112 |   41 |       5 |  314 | 214 |  110 |       5 |   98 |  70 |  221 |       4 |  106 |  21 |  112 |       1 |
 | fsqrt16 | `y = sqrt(a)`    |    ? |   ? |    ? |       ? |    ? |   ? |    ? |       ? |  104 |  42 |  224 |       3 |  210 | 190 |  197 |       8 |
-| iconv16 | `y = int16(a)`   |    ? |   ? |    ? |       ? |    ? |   ? |    ? |       ? |    ? |   ? |    ? |       ? |    ? |   ? |    ? |       ? |
+| iconv16 | `y = int16(a)`   |  116 |  32 |  150 |       2 |  116 |  53 |  238 |       2 |  109 | 102 |  224 |       5 |   97 |  38 |  188 |       2 |
 
 Todo:
- - Implement: _fsqrt16_, _iconv16_.
+ - Implement: _fdiv16_, _fsqrt16_.
 
 Note:
  - The Altera _megafunction_ `fp_functions` does only support a minimum float size of 16-bit i.e. (1.5.10) in a half precision representation.

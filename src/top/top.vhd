@@ -15,7 +15,7 @@ use ieee.numeric_std.all;
 
 entity top is
   generic (
-    OP      : string; -- operation to implement, select: fconv, fadd, fmul, fsqrt
+    OP      : string; -- operation to implement, select: fconv, fadd, fmul, fsqrt, iconv
     VARIANT : string  -- implementation variant, select: base, opt, altera, flopoco
   );
   port (
@@ -56,6 +56,13 @@ architecture rtl of top is
   --     y   : out std_logic_vector(15 downto 0)  -- float 16-bit (1.5.10)
   --   );
   -- end component;
+  component iconv16_base is
+    port (
+      clk : in  std_logic;
+      a   : in  std_logic_vector(15 downto 0); -- float 16-bit (1.5.10)
+      y   : out std_logic_vector(15 downto 0)  -- signed 16-bit integer
+    );
+  end component;
 
   -- declare optimized verilog modules
   component fconv16_opt is
@@ -86,6 +93,13 @@ architecture rtl of top is
   --     y   : out std_logic_vector(15 downto 0)  -- float 16-bit (1.5.10)
   --   );
   -- end component;
+  component iconv16_opt is
+    port (
+      clk : in  std_logic;
+      a   : in  std_logic_vector(15 downto 0); -- float 16-bit (1.5.10)
+      y   : out std_logic_vector(15 downto 0)  -- signed 16-bit integer
+    );
+  end component;
 
   -- declare altera megawizard entities
   component fconv16_alt is
@@ -113,6 +127,14 @@ architecture rtl of top is
     );
   end component;
   component fsqrt16_alt is
+    port (
+      clk    : in  std_logic;
+      areset : in  std_logic;
+      a      : in  std_logic_vector(15 downto 0);
+      q      : out std_logic_vector(15 downto 0)
+    );
+  end component;
+  component iconv16_alt is
     port (
       clk    : in  std_logic;
       areset : in  std_logic;
@@ -210,6 +232,26 @@ begin
 
     elsif VARIANT = "flopoco" generate
       fsqrt_inst : entity work.fsqrt16_flo
+        port map (clk => clk, a => aff, y => y);
+
+    end generate;
+  end generate;
+
+  gen_iconv : if OP = "iconv" generate
+    gen_variant : if VARIANT = "base" generate
+      iconv_inst : iconv16_base
+        port map (clk => clk, a => aff, y => y);
+
+    elsif VARIANT = "opt" generate
+      iconv_inst : iconv16_opt
+        port map (clk => clk, a => aff, y => y);
+
+    elsif VARIANT = "altera" generate
+      iconv_inst : iconv16_alt
+        port map (clk => clk, areset => '0', a => aff, q => y);
+
+    elsif VARIANT = "flopoco" generate
+      iconv_inst : entity work.iconv16_flo
         port map (clk => clk, a => aff, y => y);
 
     end generate;
