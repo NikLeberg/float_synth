@@ -102,7 +102,6 @@ begin
       clk => clk,
       a   => a,
       b   => (others => '0'),
-      c   => (others => '0'),
       y   => y
     );
 

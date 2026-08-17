@@ -59,7 +59,7 @@ Note:
  - Therefore to have a fair comparison the `float_pkg` was configured to also use the 16-bit (1.5.10) half precision representation.
  - Furthermore it was configured to have rounding to zero (saving some logic) and no NaN/Inf checking.
  - I tried to configure the Altera `fp_functions` IP blocks as well as the FloPoCo generated cores as similar as possible. See [`src/gen/README.md`](src/gen/README.md) for details.
- - For the _Base_ variant I was too lazy to setup the Quartus workaround to make it work with the generic `float_pkg`. So that one is _synthesized_ with GHDL from VHDL-2008 to the VHDL-93 Quartus understands well.
+ - For the _Base_ variant I was too lazy to setup the Quartus workaround to make it work with the generic `float_pkg`. So that one is _synthesized_ with GHDL from VHDL-2008 to ~~VHDL-93~~ Verilog  which Quartus understands well.
  - Fmax is in unit [MHz].
  - The _max_clock_ is what Quartus reports for the Altera Cyclone-IV E FPGA _slow 1V2 85C_ model.
  - To prevent Quartus from infering ram based shift registers the parameter `AUTO_SHIFT_REGISTER_RECOGNITION` has been set to `OFF`. Otherwise the ram could negatively impact the achievable timing.
@@ -69,7 +69,7 @@ As everything in engineering, there are some drawbacks or general caveats.
 
  1. Retiming for delay is (usually) increasing FF usage.
    - This is rather obvious given the example of a LUT4 that has a FF at its output. If said FF needs to be backward retimed, not one but four FFs are required. One for each LUT input.
-   - In FPGA hardware this is a non-issue. Each LUT comes with a FF backed in. We either use it or don't.
+   - In FPGA hardware this is a non-issue. Each LUT comes with a FF baked in. We either use it or don't.
  2. To implement anything floating point, at its core there must be some variable shift in the form of a barrel shifter.
    - The way the `float_pkg` is written this is generating a large MUX chain.
    - Given we can retime it this is no problem for the delay target.

@@ -79,12 +79,10 @@ begin
       clk => clk,
       a   => a,
       b   => b,
-      c   => (others => '0'),
       y   => y
     );
 
   stimuli : process
-    variable v : signed(15 downto 0);
   begin
     wait until rising_edge(clk);
 
