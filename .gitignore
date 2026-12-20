@@ -4,8 +4,9 @@ build/*
 !build/*.tcl
 !build/*.abc
 !build/*.v
+!build/*.py
 
-# ingore quartus generated files but keep project config
+# ignore quartus generated files but keep project config
 !build/quartus/
 build/quartus/*/
 build/quartus/*.qws
