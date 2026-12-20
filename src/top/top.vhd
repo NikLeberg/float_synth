@@ -49,6 +49,13 @@ architecture rtl of top is
       y    : out std_logic_vector(15 downto 0)  -- float 16-bit (1.5.10)
     );
   end component;
+  component fdiv16_base is
+    port (
+      clk  : in  std_logic;
+      a, b : in  std_logic_vector(15 downto 0); -- float 16-bit (1.5.10)
+      y    : out std_logic_vector(15 downto 0)  -- float 16-bit (1.5.10)
+    );
+  end component;
   -- component fsqrt16_base is
   --   port (
   --     clk : in  std_logic;
@@ -80,6 +87,13 @@ architecture rtl of top is
     );
   end component;
   component fmul16_opt is
+    port (
+      clk  : in  std_logic;
+      a, b : in  std_logic_vector(15 downto 0); -- float 16-bit (1.5.10)
+      y    : out std_logic_vector(15 downto 0)  -- float 16-bit (1.5.10)
+    );
+  end component;
+  component fdiv16_opt is
     port (
       clk  : in  std_logic;
       a, b : in  std_logic_vector(15 downto 0); -- float 16-bit (1.5.10)
@@ -225,14 +239,12 @@ begin
 
   gen_fdiv : if OP = "fdiv" generate
     gen_variant : if VARIANT = "base" generate
-      assert false report "not implemented" severity failure;
-      -- fdiv_inst : fdiv16_base
-      --   port map (clk => clk, a => aff, b => bff, y => y);
+      fdiv_inst : fdiv16_base
+        port map (clk => clk, a => aff, b => bff, y => y);
 
     elsif VARIANT = "opt" generate
-      assert false report "not implemented" severity failure;
-      -- fdiv_inst : fdiv16_opt
-      --   port map (clk => clk, a => aff, b => bff, y => y);
+      fdiv_inst : fdiv16_opt
+        port map (clk => clk, a => aff, b => bff, y => y);
 
     elsif VARIANT = "altera" generate
       fdiv_inst : fdiv16_alt

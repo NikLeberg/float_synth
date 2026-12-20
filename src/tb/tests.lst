@@ -7,6 +7,9 @@ fadd16_12_tb
 fmul16_2_tb
 fmul16_4_tb
 fmul16_12_tb
+fdiv16_1_tb
+fdiv16_4_tb
+fdiv16_12_tb
 fsqrt16_1_tb
 fsqrt16_4_tb
 fsqrt16_12_tb

@@ -1,10 +1,12 @@
 base/fconv16_base.v
 base/fadd16_base.v
 base/fmul16_base.v
+base/fdiv16_base.v
 base/iconv16_base.v
 opt/fconv16_opt.v
 opt/fadd16_opt.v
 opt/fmul16_opt.v
+opt/fdiv16_opt.v
 opt/iconv16_opt.v
 flopoco/float16_to_flofp16.vhd
 flopoco/flofp16_to_float16.vhd

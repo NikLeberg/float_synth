@@ -2,5 +2,6 @@ float16_pkg.vhd
 fconv16.vhd
 fadd16.vhd
 fmul16.vhd
+fdiv16.vhd
 fsqrt16.vhd
 iconv16.vhd

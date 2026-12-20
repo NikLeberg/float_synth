@@ -59,10 +59,12 @@ set_global_assignment -name VHDL_FILE ../../src/top/top.vhd -hdl_version VHDL_20
 set_global_assignment -name VERILOG_FILE ../../src/gen/base/fconv16_base.v
 set_global_assignment -name VERILOG_FILE ../../src/gen/base/fadd16_base.v
 set_global_assignment -name VERILOG_FILE ../../src/gen/base/fmul16_base.v
+set_global_assignment -name VERILOG_FILE ../../src/gen/base/fdiv16_base.v
 set_global_assignment -name VERILOG_FILE ../../src/gen/base/iconv16_base.v
 set_global_assignment -name VERILOG_FILE ../../src/gen/opt/fconv16_opt.v
 set_global_assignment -name VERILOG_FILE ../../src/gen/opt/fadd16_opt.v
 set_global_assignment -name VERILOG_FILE ../../src/gen/opt/fmul16_opt.v
+set_global_assignment -name VERILOG_FILE ../../src/gen/opt/fdiv16_opt.v
 set_global_assignment -name VERILOG_FILE ../../src/gen/opt/iconv16_opt.v
 set_global_assignment -name QIP_FILE ../../src/gen/altera/fconv16_alt.qip
 set_global_assignment -name QIP_FILE ../../src/gen/altera/fadd16_alt.qip
