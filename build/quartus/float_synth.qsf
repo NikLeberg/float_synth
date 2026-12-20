@@ -80,6 +80,8 @@ set_global_assignment -name VHDL_FILE ../../src/gen/flopoco/fadd16_flo_internal.
 set_global_assignment -name VHDL_FILE ../../src/gen/flopoco/fadd16_flo.vhd
 set_global_assignment -name VHDL_FILE ../../src/gen/flopoco/fmul16_flo_internal.vhd
 set_global_assignment -name VHDL_FILE ../../src/gen/flopoco/fmul16_flo.vhd
+set_global_assignment -name VHDL_FILE ../../src/gen/flopoco/fdiv16_flo_internal.vhd
+set_global_assignment -name VHDL_FILE ../../src/gen/flopoco/fdiv16_flo.vhd
 set_global_assignment -name VHDL_FILE ../../src/gen/flopoco/fsqrt16_flo_internal.vhd
 set_global_assignment -name VHDL_FILE ../../src/gen/flopoco/fsqrt16_flo.vhd
 set_global_assignment -name VHDL_FILE ../../src/gen/flopoco/iconv16_flo_internal.vhd

@@ -251,9 +251,8 @@ begin
         port map (clk => clk, areset => '0', a => aff, b => bff, q => y);
 
     elsif VARIANT = "flopoco" generate
-      assert false report "not implemented" severity failure;
-    --   fdiv_inst : entity work.fdiv16_flo
-    --     port map (clk => clk, a => aff, b => bff, y => y);
+      fdiv_inst : entity work.fdiv16_flo
+        port map (clk => clk, a => aff, b => bff, y => y);
 
     end generate;
   end generate;

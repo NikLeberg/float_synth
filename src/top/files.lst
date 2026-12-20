@@ -2,5 +2,6 @@ top.vhd
 top_fconv16_tb.vhd
 top_fadd16_tb.vhd
 top_fmul16_tb.vhd
+top_fdiv16_tb.vhd
 top_fsqrt16_tb.vhd
 top_iconv16_tb.vhd

@@ -7,6 +7,9 @@ top_fadd16_flo_tb
 top_fmul16_base_tb
 top_fmul16_opt_tb
 top_fmul16_flo_tb
+top_fdiv16_base_tb
+top_fdiv16_opt_tb
+top_fdiv16_flo_tb
 #top_fsqrt16_base_tb # not implemented
 #top_fsqrt16_opt_tb # not implemented
 top_fsqrt16_flo_tb

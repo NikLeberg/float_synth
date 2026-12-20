@@ -22,7 +22,7 @@ GENERIC_OP=fmul GENERIC_VARIANT=flopoco quartus_sh -t ../quartus_synth.tcl
 GENERIC_OP=fdiv GENERIC_VARIANT=base quartus_sh -t ../quartus_synth.tcl
 GENERIC_OP=fdiv GENERIC_VARIANT=opt quartus_sh -t ../quartus_synth.tcl
 GENERIC_OP=fdiv GENERIC_VARIANT=altera quartus_sh -t ../quartus_synth.tcl
-# GENERIC_OP=fdiv GENERIC_VARIANT=flopoco quartus_sh -t ../quartus_synth.tcl
+GENERIC_OP=fdiv GENERIC_VARIANT=flopoco quartus_sh -t ../quartus_synth.tcl
 
 # GENERIC_OP=fsqrt GENERIC_VARIANT=base quartus_sh -t ../quartus_synth.tcl
 # GENERIC_OP=fsqrt GENERIC_VARIANT=opt quartus_sh -t ../quartus_synth.tcl
