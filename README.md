@@ -44,11 +44,12 @@ Below table shows the resource usage and achieved timing of the various mathemat
 | Entity  | Function         | Base |     |      |         | Opt  |     |      |         | Altera |   |      |         | FloPoCo |  |      |         |
 |:-------:|------------------|------|-----|------|---------|------|-----|------|---------|------|-----|------|---------|------|-----|------|---------|
 |         |                  | LUT4 | FF  | Fmax | Latency | LUT4 | FF  | Fmax | Latency | LUT4 | FF  | Fmax | Latency | LUT4 | FF  | Fmax | Latency |
-| fconv16 | `y = float16(a)` |  125 |  48 |  113 |       3 |   90 |  65 |  229 |       3 |  136 |  96 |  217 |       5 |  107 |  75 |  205 |       4 |
-| fadd16  | `y = a + b`      |  434 | 112 |   43 |       7 |  411 | 325 |  174 |       7 |  263 | 264 |  219 |       9 |  304 | 220 |  158 |       7 |
-| fmul16  | `y = a * b`      |  340 | 112 |   41 |       5 |  314 | 214 |  110 |       5 |   98 |  70 |  221 |       4 |  106 |  21 |  112 |       1 |
+| fconv16 | `y = float16(a)` |  125 |  48 |  114 |       3 |   98 |  59 |  241 |       3 |  136 |  96 |  223 |       5 |  107 |  75 |  198 |       4 |
+| fadd16  | `y = a + b`      |  431 | 112 |   45 |       7 |  433 | 322 |  164 |       7 |  263 | 264 |  222 |       9 |  304 | 220 |  158 |       7 |
+| fmul16  | `y = a * b`      |  340 | 112 |   42 |       5 |  317 | 215 |  120 |       5 |   98 |  70 |  220 |       4 |  106 |  21 |  112 |       1 |
+| fdiv16  | `y = a / b`      |  709 |  96 |   14 |       6 |  730 | 306 |   73 |       6 |  151 | 292+ROM | 193 |   10 |    ? |   ? |    ? |       ? |
 | fsqrt16 | `y = sqrt(a)`    |    ? |   ? |    ? |       ? |    ? |   ? |    ? |       ? |  104 |  42 |  224 |       3 |  210 | 190 |  197 |       8 |
-| iconv16 | `y = int16(a)`   |  116 |  32 |  150 |       2 |  116 |  53 |  238 |       2 |  109 | 102 |  224 |       5 |   97 |  38 |  188 |       2 |
+| iconv16 | `y = int16(a)`   |  116 |  32 |  150 |       2 |  117 |  55 |  210 |       2 |  109 | 102 |  224 |       5 |   97 |  38 |  188 |       2 |
 
 Todo:
  - Implement: _fdiv16_, _fsqrt16_.
@@ -74,10 +75,14 @@ As everything in engineering, there are some drawbacks or general caveats.
    - The way the `float_pkg` is written this is generating a large MUX chain.
    - Given we can retime it, this is no problem for the delay target.
    - But it uses precious LUTs. A hand-made barrel shifter could reduce LUT usage.
- 3. ABC (and to an extend Yosys) is a bit brittle and picky in what commands one uses.
+ 3. `float_pkg` is not written for any specific architecture or bit width. It is very generic.
+   - This is usually good! The synthesizer can then detect the known operations and e.g. extract a multiplication into a DSP block.
+   - But expecially for the division, this is bad. Even though the synthesizer tries it's best, a division is just inherently slow.
+   - Altera's _megafunction_ kinda cheats here and generates a small look up table in a ROM. That is something `float_pkg` will never be able to do.
+ 4. ABC (and to an extend Yosys) is a bit brittle and picky in what commands one uses.
    - The used ABC script (see [`retime.abc`](build/retime.abc)) was carefully crafted to target LUT4 of the target Altera Cyclone-IV device I used for this.
    - Targeting any other LUT size may render the retiming script totally useless.
- 4. ABC9, i.e. using the newer and superior _&_ prefixed commands, is not capable of retiming with a delay target.
+ 5. ABC9, i.e. using the newer and superior _&_ prefixed commands, is not capable of retiming with a delay target.
    - For ABC9 currently only area goals can be retimed.
    - Because of this I didn't even try to use all the goodies of the _&*_ commands. There may be some bigger improvements laying therein.
 
