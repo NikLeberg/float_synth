@@ -15,14 +15,12 @@ ps
 retime -M 1 -v
 
 # Run the min-delay retiming pass.
-retime -M 4 -v
+retime -M 4 -o -v
 
 ps
 
-# The below seems to fix duplicated net names after above retime pass.
 strash
 scorr
-
 if -K 4
 
 # Ensure current network is equal to initially loaded network.
