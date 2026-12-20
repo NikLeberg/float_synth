@@ -20,7 +20,7 @@ So ... case closed? Use the package and problem solved? Not quite. The `float_pk
 ## Register Retiming
 The idea is rather simple: We do use the IEEE package. But to make it work we slap some (or many) flip-flops to the outputs to do a _pseudo_-pipelining. So the HDL as written does everything combinational and then synchronizes the result through some _N_ pipeline stages. To the _outside_ it behaves as if the IP block is capable of calculating the result on every clock but with a latency of _N_ cycles. FFs back-to-back don't help in timing closure. But good tools can optimize the delay of the resulting circuit and shuffle the FFs to wherever they need to without changing the outside behaviour.
 
-As you might have guessed, the vendor tools don't do that or only if you pay good $$$. OSS to the rescue! The fantastic collection of NVC/GHDL/Yosys/ABC are together more than capable of suceeding (and even exceeding) in this task.
+As you might have guessed, the vendor tools don't do that or only if you pay good $$$. OSS to the rescue! The fantastic collection of NVC/GHDL/Yosys/ABC are together more than capable of succeeding (and even exceeding) in this task.
 
 ## Processing Pipeline
 To get to a netlist that is ready to be consumed by the FPGA vendors toolchain, we must run though some hoops. They process the initial abstract and frankly unusable VHDL description into a balanced sea of gates that the vendor tools can then actually import and use.
@@ -72,8 +72,8 @@ As everything in engineering, there are some drawbacks or general caveats.
    - In FPGA hardware this is a non-issue. Each LUT comes with a FF baked in. We either use it or don't.
  2. To implement anything floating point, at its core there must be some variable shift in the form of a barrel shifter.
    - The way the `float_pkg` is written this is generating a large MUX chain.
-   - Given we can retime it this is no problem for the delay target.
-   - But is uses precious LUTs. A hand-made barrel shifter could reduce LUT usage.
+   - Given we can retime it, this is no problem for the delay target.
+   - But it uses precious LUTs. A hand-made barrel shifter could reduce LUT usage.
  3. ABC (and to an extend Yosys) is a bit brittle and picky in what commands one uses.
    - The used ABC script (see [`retime.abc`](build/retime.abc)) was carefully crafted to target LUT4 of the target Altera Cyclone-IV device I used for this.
    - Targeting any other LUT size may render the retiming script totally useless.
