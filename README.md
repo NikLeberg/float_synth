@@ -32,7 +32,7 @@ The hoops are:
  4. Retime the flip-flops with ABC.
  5. Export the verilog netlist with Yosys.
 
-The scripts that achieve this processing are found in the `build` folder. They take the designs from [`src`](src) and generate the various versions into [`src/gen`](src/gen). Putting best git practices aside, although generated, the processed designs are commited to git and the curious reader may view them. Of note are the `.svg` graphs of the retimed netlists.
+The scripts that achieve this processing are found in the `build` folder. They take the designs from [`src`](src) and generate the various versions into [`src/gen`](src/gen). Putting best git practices aside, although generated, the processed designs are commited to git and the curious reader may view them. Of note are the `.svg` graphs of the retimed netlists, generated with [Linty HDL Designer](https://doc.linty-services.com/doc/hdl_designer.html).
 
 ## Results
 Below table shows the resource usage and achieved timing of the various mathematical operations in three variations:

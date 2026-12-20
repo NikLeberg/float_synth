@@ -10,3 +10,6 @@ build/*
 !build/quartus/
 build/quartus/*/
 build/quartus/*.qws
+
+# ignore lintygraph intermediate file
+*.lintygraph

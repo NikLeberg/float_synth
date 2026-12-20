@@ -47,5 +47,6 @@ stat
 # Generate verilog netlist into ../src/gen/opt/
 write_verilog "${synth_prefix}.v"
 
-# Generate netlist graphic alongside the verilog output.
-show -width -format svg -prefix "${synth_prefix}"
+# Write a lintygraph (just glorified json), that can be converted to a nice
+# graph with the Linty HDL Designer VSCode extension.
+write_json ${synth_prefix}.lintygraph
