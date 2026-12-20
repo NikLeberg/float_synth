@@ -15,7 +15,7 @@ use ieee.numeric_std.all;
 
 entity top is
   generic (
-    OP      : string; -- operation to implement, select: fconv, fadd, fmul, fsqrt, iconv
+    OP      : string; -- operation to implement, select: fconv, fadd, fmul, fdiv, fsqrt, iconv
     VARIANT : string  -- implementation variant, select: base, opt, altera, flopoco
   );
   port (
@@ -126,6 +126,14 @@ architecture rtl of top is
       q      : out std_logic_vector(15 downto 0)
     );
   end component;
+  component fdiv16_alt is
+    port (
+      clk    : in  std_logic;
+      areset : in  std_logic;
+      a, b   : in  std_logic_vector(15 downto 0);
+      q      : out std_logic_vector(15 downto 0)
+    );
+  end component;
   component fsqrt16_alt is
     port (
       clk    : in  std_logic;
@@ -211,6 +219,29 @@ begin
     elsif VARIANT = "flopoco" generate
       fmul_inst : entity work.fmul16_flo
         port map (clk => clk, a => aff, b => bff, y => y);
+
+    end generate;
+  end generate;
+
+  gen_fdiv : if OP = "fdiv" generate
+    gen_variant : if VARIANT = "base" generate
+      assert false report "not implemented" severity failure;
+      -- fdiv_inst : fdiv16_base
+      --   port map (clk => clk, a => aff, b => bff, y => y);
+
+    elsif VARIANT = "opt" generate
+      assert false report "not implemented" severity failure;
+      -- fdiv_inst : fdiv16_opt
+      --   port map (clk => clk, a => aff, b => bff, y => y);
+
+    elsif VARIANT = "altera" generate
+      fdiv_inst : fdiv16_alt
+        port map (clk => clk, areset => '0', a => aff, b => bff, q => y);
+
+    elsif VARIANT = "flopoco" generate
+      assert false report "not implemented" severity failure;
+    --   fdiv_inst : entity work.fdiv16_flo
+    --     port map (clk => clk, a => aff, b => bff, y => y);
 
     end generate;
   end generate;

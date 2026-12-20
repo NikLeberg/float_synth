@@ -67,6 +67,7 @@ set_global_assignment -name VERILOG_FILE ../../src/gen/opt/iconv16_opt.v
 set_global_assignment -name QIP_FILE ../../src/gen/altera/fconv16_alt.qip
 set_global_assignment -name QIP_FILE ../../src/gen/altera/fadd16_alt.qip
 set_global_assignment -name QIP_FILE ../../src/gen/altera/fmul16_alt.qip
+set_global_assignment -name QIP_FILE ../../src/gen/altera/fdiv16_alt.qip
 set_global_assignment -name QIP_FILE ../../src/gen/altera/fsqrt16_alt.qip
 set_global_assignment -name QIP_FILE ../../src/gen/altera/iconv16_alt.qip
 set_global_assignment -name VHDL_FILE ../../src/gen/flopoco/float16_to_flofp16.vhd
