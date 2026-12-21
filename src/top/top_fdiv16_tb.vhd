@@ -143,5 +143,5 @@ end architecture;
 entity top_fdiv16_flo_tb is end entity;
 architecture sim of top_fdiv16_flo_tb is
 begin
-  dut : entity work.top_fdiv16_tb generic map (6+1, "flopoco");
+  dut : entity work.top_fdiv16_tb generic map (10+1, "flopoco");
 end architecture;

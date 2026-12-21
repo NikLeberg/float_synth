@@ -57,7 +57,7 @@ Following command lines document how each core was generated:
 
 ./flopoco outputFile=fmul16_flo_internal.vhd frequency=400 name=fmul16_flo_internal FPMult we=5 wf=10
 
-./flopoco outputFile=fdiv16_flo_internal.vhd frequency=400 name=fdiv16_flo_internal FPDiv we=5 wf=10
+./flopoco outputFile=fdiv16_flo_internal.vhd frequency=400 name=fdiv16_flo_internal FPDiv we=5 wf=10 srt=43
 
 ./flopoco outputFile=fsqrt16_flo_internal.vhd frequency=400 name=fsqrt16_flo_internal FPSqrt method=0 we=5 wf=10
 
